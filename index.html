@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Verity Runner</title>
-<meta name="claude:search" content="Jogo de corrida infinita em 3 pistas no estilo Subway Surfers. Pule barreiras baixas, deslize sob barreiras altas e desvie de trens. Tem o modo No Coin Challenge (não pegue moedas) e criador de personagem com nome, cores e acessórios.">
+<meta name="claude:search" content="Jogo de corrida infinita em 3 pistas no estilo Subway Surfers. Pule barreiras baixas, deslize sob barreiras altas e desvie de trens. Tem o modo No Coin Challenge (não pegue moedas), criador de personagem com nome, cores e acessórios, loja de personagens e ranking global Top 10 do maior tempo sem pegar moeda.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#1b1030;--fg:#fff;--card:#2a1b4a;--ac:#ff7ab8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -17,14 +17,15 @@ button{width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;font-s
 button.b{background:#fff;}
 .row{display:flex;gap:10px;align-items:center}
 .small{font-size:13px;opacity:.85;margin:4px 0}#quit{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;width:auto;margin:0;padding:6px 10px;font-size:13px;background:#0009;color:#fff;border:1px solid #fff5;z-index:5}.hm{background:none;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;touch-action:none}.ttl{text-align:center;text-shadow:0 2px 8px #000}.pgc{margin:0;padding:10px 0;background:#2a1b4add;text-align:center;max-width:420px;width:100%;border-radius:16px}.pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;scrollbar-width:none}.pg::-webkit-scrollbar{display:none}.pgi{flex:0 0 100%;scroll-snap-align:center;padding:0 16px;box-sizing:border-box}.dots{display:flex;justify-content:center;gap:6px;margin:8px}.dots i{width:8px;height:8px;border-radius:50%;background:#fff5}.dots i.on{background:var(--ac)}.ar{position:absolute;top:40%;width:68px;height:68px;margin:0;padding:0;border-radius:50%;background:#2a1b4acc;color:#fff;border:2px solid var(--ac);font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center}.ar small{font-size:10px;font-weight:600}.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cd{background:#3a2a63;border-radius:12px;padding:6px;text-align:center;font-size:12px;border:2px solid transparent}.cd.on{border-color:var(--ac)}.cd canvas{width:100%;height:auto;display:block;background:#4b3a7a;border-radius:8px}.cd b{display:block;font-size:12px;margin-top:2px}#dt{position:sticky;bottom:0;background:var(--card);padding:8px 0;border-top:1px solid #fff3;margin-top:8px}#dt canvas{background:#4b3a7a;border-radius:10px;margin-right:10px}.ar.g{top:calc(env(safe-area-inset-top,0px) + 12px);right:10px;width:46px;height:46px;font-size:22px}h3{margin:10px 0 4px;font-size:15px}.it{display:flex;justify-content:space-between;align-items:center;margin:5px 0}.it button{width:auto;margin:0;padding:6px 12px;font-size:14px}
+#wn{display:block;width:100%;box-sizing:border-box;padding:13px;font-size:17px;border:2px solid var(--ac);background:#fff;color:#25103a;border-radius:10px}#n{color:#25103a;background:#fff}#shop{background:#7fe8f2}#shop .card{background:#e6fcff;color:#0b4a55}#shop h1{color:#0a8fa3}#shop button.b{background:#fff;color:#0b4a55;border:2px solid #0a8fa3}
 </style></head><body>
 <canvas id="c"></canvas><button id="quit" style="display:none">✕ Desistir</button>
-<div class='ov hm' id='home'><div class='ttl'><h1>Verity Runner</h1><div id='hn' class='small'></div></div><button class='ar' id='bchar' style='left:8px'>◀<small>Personagem</small></button><button class='ar' id='bshop' style='right:8px'>▶<small>Loja</small></button><button class='ar g' id='bset'>⚙️</button><div class='card pgc'><div id='rec' style='font-weight:700;margin-bottom:6px'></div><button id='p1'>▶ Jogar</button>
+<div class='ov hm' id='home'><div class='ttl'><h1>Verity Runner</h1><div id='hn' class='small'></div></div><button class='ar' id='bchar' style='left:8px'>◀<small>Personagem</small></button><button class='ar' id='bshop' style='right:8px'>▶<small>Loja</small></button><button class='ar g' id='bset'>⚙️</button><div class='card pgc'><div id='rec' style='font-weight:700;margin-bottom:6px'></div><button id='p1'>▶ Jogar</button><button id='brk' class='b'>🏆 Ranking global</button>
 
 
 <p class='small'>Modo de jogo em ⚙️ • Na corrida: deslize ou setas/WASD</p></div></div>
-<div class='ov h' id='shop'><div class='card'><h1>Loja</h1><div id='wl' style='font-weight:700'></div><div id='sl'></div><div id='dt' style='display:none'><div class='row'><canvas id='dc' width='90' height='120'></canvas><div style='flex:1'><b id='dn'></b><div id='dp' class='small'></div><button id='da'></button></div></div></div><button id='bk1' class='b'>← Voltar</button></div></div>
-<div class='ov h' id='set'><div class='card'><h1>Configurações</h1><label>Modo de jogo<select id='md'><option value='n'>Corrida Normal</option><option value='x'>🚫🪙 No Coin Challenge</option></select></label><label>Dificuldade<select id='df'><option value='0.8'>Tranquilo</option><option value='1'>Normal</option><option value='1.25'>Rápido</option></select></label><button id='rst' class='b'>Resetar progresso</button><button id='bk2' class='b'>← Voltar</button></div></div>
+<div class='ov h' id='shop'><div class='card'><h1>Loja de Personagens</h1><div id='wl' style='font-weight:700'></div><div id='sl' class='small' style='text-align:center;padding:28px 0'>Em breve: personagens para escolher aqui.</div><button id='bk1' class='b'>← Voltar</button></div></div>
+<div class='ov h' id='set'><div class='card'><h1>Configurações</h1><label>Dificuldade<select id='df'><option value='0.8'>Tranquilo</option><option value='1'>Normal</option><option value='1.25'>Rápido</option></select></label><button id='rst' class='b'>Resetar progresso</button><button id='bk2' class='b'>← Voltar</button></div></div>
 <div class="ov h" id="menu"><div class="card">
 <h1>Personagem</h1>
 <div class="row"><canvas id="pv" width="120" height="170"></canvas>
@@ -48,10 +49,12 @@ button.b{background:#fff;}
 
 
 </div></div>
+<div class='ov h' id='welcome'><div class='card'><h1>Bem-vindo(a) ao Verity Runner!</h1><div style='font-weight:700;font-size:18px;margin:10px 0 8px'>Coloque seu usuário</div><input id='wn' type='text' maxlength='30' placeholder='Digite aqui' autocomplete='off'><div id='we' class='small' style='color:#ff8a8a;min-height:18px'></div><button id='wgo'>Continuar</button><p class='small'>Esse nome aparece no ranking global. Você pode mudar depois em Personagem.</p></div></div>
+<div class='ov h' id='rank'><div class='card'><h1>🏆 Ranking global</h1><div class='small'>Maior tempo sem pegar moeda • Top 10</div><div id='rl' style='margin:10px 0'></div><button id='bk4' class='b'>← Voltar</button></div></div>
 <div class="ov h" id="over"><div class="card" style="text-align:center">
 <h1>Resumo da partida</h1><div id="on" style="font-weight:700;font-size:18px"></div>
-<p id="or" class="small"></p><div id="os" style="font-size:16px;margin:8px 0;text-align:left"></div>
-<button id="again">Jogar de novo</button><button id="tomenu" class="b">Personagem / Menu</button>
+<p id="or" class="small"></p><div id="os" style="font-size:16px;margin:8px 0;text-align:left"></div><div id="rk" class="small" style="margin:6px 0"></div>
+<button id="again">Jogar de novo</button><button id="brk2" class="b">🏆 Ranking global</button><button id="tomenu" class="b">Personagem / Menu</button>
 </div></div>
 <script>
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');let W,H;
@@ -67,12 +70,9 @@ let OW={none:1,liso:1,calca:1},wal=100,CFG={d:1};
 try{OW=Object.assign(OW,JSON.parse(localStorage.getItem('vro')||'{}'));const w=localStorage.getItem('vrw');if(w!==null)wal=+w;Object.assign(CFG,JSON.parse(localStorage.getItem('vrc')||'{}'))}catch(e){}
 const sv=()=>{try{localStorage.setItem('vro',JSON.stringify(OW));localStorage.setItem('vrw',wal);localStorage.setItem('vr',JSON.stringify(P));localStorage.setItem('vrc',JSON.stringify(CFG))}catch(e){}};
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'.'+String(Math.floor(t*100%100)).padStart(2,'0');
-const ovs=['home','menu','shop','set','over'];
-function show(id){for(const o of ovs)$(o).classList.toggle('h',o!=id);if(id=='home')$('hn').textContent='🪙 '+wal+' • '+P.name+' • '+(CFG.m=='x'?'No Coin Challenge':'Normal');const f=m=>best['t'+m]?fmt(best['t'+m]):'--';$('rec').textContent='🏆 Recorde • Normal '+f('n')+' • No Coin '+f('x')}
+const ovs=['home','menu','shop','set','over','rank','welcome'];
+function show(id){for(const o of ovs)$(o).classList.toggle('h',o!=id);if(id=='home')$('hn').textContent='🪙 '+wal+' • '+P.name+' • '+'No Coin Challenge';const f=m=>best['t'+m]?fmt(best['t'+m]):'--';$('rec').textContent='🏆 Recorde: '+f('x')}
 function fillSel(){for(const[id,k]of[['ht','hat'],['ss','shirtS'],['sh','shortS']]){const e=$(id);e.innerHTML=ITEMS[k].filter(x=>OW[x[0]]).map(x=>'<option value="'+x[0]+'">'+x[3]+' '+x[1]+'</option>').join('');e.value=P[k];if(e.value!=P[k])P[k]=e.value}}
-function renderShop(){$('wl').textContent='🪙 '+wal+' moedas (ganhe jogando no modo Normal)';let h='';
- for(const k in ITEMS){h+='<h3>'+TITLE[k]+'</h3>';for(const it of ITEMS[k])h+='<div class="it"><span>'+it[3]+' '+it[1]+'</span>'+(OW[it[0]]?'<span>✔ Possui</span>':'<button data-k="'+k+'" data-i="'+it[0]+'">🪙 '+it[2]+'</button>')+'</div>'}
- $('sl').innerHTML=h}
 function drawChar0(c,x,y,u,o){
  c.save();c.translate(x,y);c.scale(u*(o.sx||1),u*(o.sl?.6:1));
  const sw=Math.sin(o.t*14)*.1;
@@ -105,12 +105,12 @@ function drawChar(c,x,y,u,o){drawChar0(c,x,y,u,o);if(P.hat=='none')return;
  c.restore()}
 const pc=$('pv').getContext('2d');
 function prev(){pc.clearRect(0,0,120,170);pc.fillStyle='#3a2a63';pc.fillRect(0,0,120,170);drawChar(pc,60,150,70,{t:0,sl:0})}
-fillSel();for(const id in map){const e=$(id);e.value=P[map[id]];e.oninput=()=>{P[map[id]]=e.value;try{localStorage.setItem('vr',JSON.stringify(P))}catch(x){}prev()}}
+fillSel();for(const id in map){const e=$(id);e.value=P[map[id]];if(id=='n')continue;e.oninput=()=>{P[map[id]]=e.value;try{localStorage.setItem('vr',JSON.stringify(P))}catch(x){}prev()}}
 prev();
 /* game */
 let S=null,mode='n',last=0,lw,U;
 const rnd=n=>Math.floor(Math.random()*n);
-function start(m){mode=m;S={lane:1,x:1,y:0,vy:0,sl:0,jp:-9,fl:0,st:0,kb:0,from:1,cd:0,inv:0,sp:14*CFG.d,score:0,coins:0,dodged:0,obs:[],nz:5,dist:0,t:0,dead:false};
+function start(m){mode=m;S={lane:1,x:1,y:0,vy:0,sl:0,jp:-9,fl:0,st:0,kb:0,from:1,cd:0,inv:0,sp:14*CFG.d,score:0,coins:0,dodged:0,obs:[],nz:5,dist:0,t:0,nc:0,bnc:0,dead:false};
  for(const o of ovs)$(o).classList.add('h');$('quit').style.display='block';
  for(let z=20;z<55;z+=20)spawn(z)}
 function spawn(z=55){
@@ -123,12 +123,12 @@ function spawn(z=55){
 }
 function stun(){S.lane=S.from;S.st=4.5;S.inv=1.5;S.cd=10;S.kb=7;S.sl=0;S.vy=6;S.sp=Math.max(14*CFG.d,S.sp*.85)}
 function star(x,y,r){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
-function die(why){S.dead=true;$('quit').style.display='none';const k='t'+mode,sc=S.t,gain=mode=='x'?Math.floor(sc/2):S.coins,nb=!best[k]||sc>best[k];wal+=gain;sv();
+function die(why){S.dead=true;S.bnc=Math.max(S.bnc,S.nc);$('rk').textContent='';$('quit').style.display='none';const k='t'+mode,sc=S.t,gain=Math.floor(sc*100/60),nb=!best[k]||sc>best[k];wal+=gain;sv();
  if(nb){best[k]=sc;try{localStorage.setItem('vrb',JSON.stringify(best))}catch(e){}}
  $('on').textContent=P.name;$('or').textContent=why;
  const R=(a,b)=>`<div class="it"><span>${a}</span><b>${b}</b></div>`;
- $('os').innerHTML=(nb?'<div style="color:var(--ac);font-weight:700;text-align:center">🏆 Novo recorde!</div>':'')+R('⏱ Tempo',fmt(sc))+R('🏆 Recorde',fmt(best[k]))+R('🪙 Moedas ganhas','+'+gain)+(mode=='x'?R('🚫 Moedas desviadas',S.dodged):R('🪙 Moedas coletadas',S.coins))+R('⚡ Velocidade máx.','x'+(S.sp/14).toFixed(1))+R('👛 Total na carteira','🪙 '+wal)+(mode=='x'?'<p class="small">No Coin Challenge: +1 moeda a cada 2 segundos sobrevividos.</p>':'');
- setTimeout(()=>$('over').classList.remove('h'),500)}
+ $('os').innerHTML=(nb?'<div style="color:var(--ac);font-weight:700;text-align:center">🏆 Novo recorde!</div>':'')+R('⏱ Tempo',fmt(sc))+R('🚫🪙 Maior tempo sem moeda',fmt(S.bnc))+R('🏆 Recorde',fmt(best[k]))+R('🪙 Moedas ganhas','+'+gain)+R('⚡ Velocidade máx.','x'+(S.sp/14).toFixed(1))+R('👛 Total na carteira','🪙 '+wal)+(mode=='x'?'<p class="small">Você ganha cerca de 100 moedas por minuto sobrevivido.</p>':'');
+ setTimeout(()=>$('over').classList.remove('h'),500);rkSubmit(S.bnc)}
 function act(a){if(!S||S.dead||S.st>3.7)return;
  if(a=='l')S.lane=Math.max(0,S.lane-1);if(a=='r')S.lane=Math.min(2,S.lane+1);
  if(a=='u'){if(S.y<=S.fl+.01){S.vy=16;S.sl=0;S.jp=S.t}else S.buf=.18}
@@ -140,33 +140,37 @@ let sx,sy;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
 cv.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;
  if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;
  act(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
-$('p1').onclick=()=>start(CFG.m||'n');$('quit').onclick=()=>{if(S&&!S.dead)die('Você desistiu da partida')};
+$('p1').onclick=()=>start('x');$('quit').onclick=()=>{if(S&&!S.dead)die('Você desistiu da partida')};
 
-$('bchar').onclick=()=>{show('menu');prev()};$('bshop').onclick=()=>{renderShop();show('shop')};$('bset').onclick=()=>show('set');
-$('bk1').onclick=$('bk2').onclick=$('bk3').onclick=()=>{sv();show('home')};
-$('md').value=CFG.m||'n';$('md').onchange=()=>{CFG.m=$('md').value;sv();show('set')};$('df').value=CFG.d;$('df').onchange=()=>{CFG.d=+$('df').value;sv()};
-$('sl').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const k=b.dataset.k,it=ITEMS[k].find(x=>x[0]==b.dataset.i);if(wal<it[2]){b.textContent='Faltam moedas';return}wal-=it[2];OW[it[0]]=1;P[k]=it[0];sv();fillSel();prev();renderShop()};
-let rc=0;$('rst').onclick=()=>{if(!rc){rc=1;$('rst').textContent='Toque de novo para confirmar';return}try{['vr','vro','vrw','vrb','vrc'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
-const DEF={hat:'none',shirtS:'liso',shortS:'calca'},PV={hat:[.7,1.57],shirtS:[.42,.97],shortS:[.8,.95]};let SEL=null;
-function pvw(c,k,id){const s=P[k];P[k]=id;const w=c.canvas.width,h=c.canvas.height,v=PV[k];c.clearRect(0,0,w,h);drawChar(c,w/2,h*v[1],w*v[0],{t:0,sl:0});P[k]=s}
-function dv(k,id){const c=$('dc').getContext('2d'),s=P[k];P[k]=id;c.clearRect(0,0,90,120);drawChar(c,45,114,48,{t:0,sl:0});P[k]=s}
-function renderDt(){const d=$('dt');if(!SEL){d.style.display='none';return}const[k,id]=SEL,it=ITEMS[k].find(x=>x[0]==id),own=OW[id],eq=P[k]==id,b=$('da');d.style.display='block';$('dn').textContent=it[1];dv(k,id);b.disabled=false;
- if(!own){$('dp').textContent='Preço: 🪙 '+it[2];b.textContent='Comprar 🪙 '+it[2]}
- else if(!eq){$('dp').textContent='Você possui este item';b.textContent='Equipar'}
- else if(id==DEF[k]){$('dp').textContent='Equipado';b.textContent='✔ Equipado';b.disabled=true}
- else{$('dp').textContent='Equipado';b.textContent='Desequipar'}}
-function renderShop(){$('wl').textContent='🪙 '+wal+' moedas (ganhe jogando no modo Normal)';let h='';
- for(const k in ITEMS){h+='<h3>'+TITLE[k]+'</h3><div class="gr">';for(const it of ITEMS[k])h+=`<div class="cd${SEL&&SEL[1]==it[0]?' on':''}" data-k="${k}" data-i="${it[0]}"><canvas width="80" height="80"></canvas>${it[1]}<b>${P[k]==it[0]?'✔ Equipado':OW[it[0]]?'Possui':'🪙 '+it[2]}</b></div>`;h+='</div>'}
- $('sl').innerHTML=h;$('sl').querySelectorAll('.cd').forEach(d=>pvw(d.firstChild.getContext('2d'),d.dataset.k,d.dataset.i));renderDt()}
-$('sl').onclick=e=>{const c=e.target.closest('.cd');if(!c)return;SEL=[c.dataset.k,c.dataset.i];renderShop()};
-$('da').onclick=()=>{if(!SEL)return;const[k,id]=SEL,it=ITEMS[k].find(x=>x[0]==id);
- if(!OW[id]){if(wal<it[2]){$('da').textContent='Faltam moedas';return}wal-=it[2];OW[id]=1}else if(P[k]==id)P[k]=DEF[k];else P[k]=id;
- sv();fillSel();prev();renderShop()};
-$('bshop').onclick=()=>{SEL=null;renderShop();show('shop')};
-show('home');
+$('bchar').onclick=()=>{$('n').value=P.name;show('menu');prev()};$('bshop').onclick=()=>{$('wl').textContent='🪙 '+wal+' moedas';show('shop')};$('bset').onclick=()=>show('set');
+$('bk1').onclick=$('bk2').onclick=()=>{sv();show('home')};$('bk3').onclick=()=>{const n=$('n').value.trim().slice(0,40);if(n)P.name=n;$('n').value=P.name;sv();show('home')};
+$('df').value=CFG.d;$('df').onchange=()=>{CFG.d=+$('df').value;sv()};
+let rc=0;$('rst').onclick=()=>{if(!rc){rc=1;$('rst').textContent='Toque de novo para confirmar';return}try{['vr','vro','vrw','vrb','vrc','vrn'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+function wgo(){const n=$('wn').value.trim().slice(0,30);if(!n){$('we').textContent='Digite um nome para continuar.';return}P.name=n;$('n').value=n;try{localStorage.setItem('vrn','1')}catch(e){}sv();show('home')}
+$('wgo').onclick=wgo;$('wn').onkeydown=e=>{if(e.key==='Enter')wgo()};
+let seen=0;try{seen=localStorage.getItem('vrn')}catch(e){}
+if(seen)show('home');else{show('welcome');setTimeout(()=>$('wn').focus(),150)}
+let DB=null,UID=null,rkP=null;
+function rkReady(){if(!rkP)rkP=Promise.race([(async()=>{try{if(typeof claude==='undefined')return;const d=await claude.use('db'),u=await claude.use('user');if(d&&u){UID=await u.id();if(UID)DB=d}}catch(e){}})(),new Promise(r=>setTimeout(r,8000))]);return rkP}
+async function rkSubmit(t){const el=$('rk');el.textContent='Enviando ao ranking global…';
+ try{await rkReady();if(!DB){el.textContent='Ranking global indisponível neste acesso. Seu recorde fica salvo só neste aparelho.';return}
+  const ref=DB.doc('ranking/'+UID),cur=await ref.get(),d=cur.exists?cur.data():null,old=d&&+d.recorde_tempo||0,nm=String(P.name).slice(0,40);
+  if(t>old){await ref.set({nome_jogador:nm,recorde_tempo:t});el.textContent='🌍 Novo recorde no ranking global: '+fmt(t)}
+  else{if(d&&d.nome_jogador!==nm)await ref.update({nome_jogador:nm});el.textContent='🌍 Seu recorde global continua '+fmt(old)}
+ }catch(e){el.textContent='Não consegui enviar ao ranking (seu acesso pode ser só de leitura).'}}
+async function showRank(){show('rank');const L=$('rl');L.textContent='Carregando…';
+ try{await rkReady();
+  if(!DB){L.textContent='';const m=document.createElement('div');m.className='small';m.textContent='Ranking global indisponível neste acesso. Seu melhor tempo neste aparelho: '+(best.tx?fmt(best.tx):'--');L.appendChild(m);return}
+  const q=await DB.collection('ranking').orderBy('recorde_tempo','desc').limit(10).get();L.textContent='';
+  if(q.empty){L.textContent='Ninguém no ranking ainda. Seja o primeiro!';return}
+  q.docs.forEach((x,i)=>{const d=x.data(),r=document.createElement('div');r.className='it';if(x.id===UID)r.style.color='var(--ac)';
+   const a=document.createElement('span');a.textContent=(['🥇','🥈','🥉'][i]||(i+1)+'.')+' '+d.nome_jogador;a.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:8px';
+   const b=document.createElement('b');b.textContent=fmt(+d.recorde_tempo||0);r.append(a,b);L.appendChild(r)})
+ }catch(e){L.textContent='Não consegui carregar o ranking agora.'}}
+$('brk').onclick=$('brk2').onclick=showRank;$('bk4').onclick=()=>{S=null;show('home')};
 $('again').onclick=()=>start(mode);$('tomenu').onclick=()=>{S=null;show('home')};
 function upd(dt){
- S.t+=dt;S.sp=Math.min(45,S.sp+dt*.5*CFG.d);const d=S.sp*dt*(S.st>0?.35+.65*Math.pow(1-S.st/4.5,2):1);S.dist+=d;S.score+=d;if(S.st>0)S.st-=dt;if(S.inv>0)S.inv-=dt;if(S.cd>0)S.cd-=dt;S.kb+=(0-S.kb)*Math.min(1,dt*(S.inv>0?1.1:3));if(Math.abs(S.x-S.lane)<.06)S.from=S.lane;
+ S.t+=dt;S.nc+=dt;S.sp=Math.min(45,S.sp+dt*.5*CFG.d);const d=S.sp*dt*(S.st>0?.35+.65*Math.pow(1-S.st/4.5,2):1);S.dist+=d;S.score+=d;if(S.st>0)S.st-=dt;if(S.inv>0)S.inv-=dt;if(S.cd>0)S.cd-=dt;S.kb+=(0-S.kb)*Math.min(1,dt*(S.inv>0?1.1:3));if(Math.abs(S.x-S.lane)<.06)S.from=S.lane;
  S.x+=(S.lane-S.x)*Math.min(1,dt*24);
  let fl=0;for(const o of S.obs)if(o.t=='train'&&Math.abs(S.x-o.l)<=.42&&o.z<=.35&&o.z+o.len>=-.35&&S.y>=1.5)fl=1.8;
  S.fl=fl;if(fl&&S.y<fl&&S.vy<=0){S.y=fl;S.vy=0}
@@ -175,8 +179,8 @@ function upd(dt){
  if(S.buf>0){S.buf-=dt;if(S.y<=S.fl+.01){S.vy=16;S.sl=0;S.buf=0;S.jp=S.t}}
  S.nz-=d;if(S.nz<0){spawn();S.nz+=16+S.sp*.45}
  for(const o of S.obs){o.z-=d;if(S.inv>0&&o.t=='c'&&Math.abs(S.x-o.l)<.6&&o.z<S.kb+2.5&&o.z>-1.5)o.dead=1;
-  if(o.dead||S.inv>0||Math.abs(S.x-o.l)>.42||o.z>.35||o.z+(o.t=='train'?o.len:0)<-.35)continue;
-  if(o.t=='c'){if(S.y<.9){o.dead=1;if(mode=='x')return die('Você pegou uma moeda!');S.coins++;S.score+=10}}
+  const hz=o.t=='c'?.6:.35,hx=o.t=='c'?.55:.42;if(o.dead||S.inv>0||Math.abs(S.x-o.l)>hx||o.z>hz||o.z+d+(o.t=='train'?o.len:0)<-hz)continue;
+  if(o.t=='c'){if(S.y<.9){o.dead=1;S.bnc=Math.max(S.bnc,S.nc);S.nc=0;if(mode=='x')return die('Você pegou uma moeda!');S.coins++;S.score+=10}}
   else if(o.t=='low'){if(S.y<.25&&S.t-S.jp>.3)return die('Bateu na barreira baixa!')}
   else if(o.t=='high'){if(!(S.sl>0&&S.y==0)&&S.y<1.9)return die('Bateu na barreira alta!')}
   else if(S.y<1.5){if(o.z<-.15&&S.from!=o.l){if(S.cd<=0)stun();else return die('Bateu no trem!')}else return die('Bateu no trem!')}
@@ -232,8 +236,8 @@ function draw(){scene(S.dist);const list=[...S.obs].sort((a,b)=>b.z-a.z);
  if(stn){g.fillStyle='#ffe14a';for(let i=0;i<3;i++){const a=S.t*9+i*2.09;star(p[0]+Math.cos(a)*pu*.38,p[1]-pu*1.95+Math.sin(a)*pu*.1,pu*.09)}}
  g.fillStyle='#fff';g.textBaseline='top';
  g.font='bold '+Math.max(13,W*.035)+'px system-ui';g.textAlign='left';g.fillText(P.name,12,Math.max(38,W*.09),W*.6);
- g.font=Math.max(12,W*.03)+'px system-ui';g.fillText(mode=='x'?'🚫🪙 No Coin Challenge • desviadas: '+S.dodged:'🪙 '+S.coins,12,Math.max(38,W*.09)+Math.max(18,W*.05));
- g.textAlign='center';g.font='bold '+Math.max(24,W*.07)+'px system-ui';g.fillText(fmt(S.t),W/2,8);g.textAlign='right';
+ g.font=Math.max(12,W*.03)+'px system-ui';g.fillText('🚫🪙 No Coin Challenge',12,Math.max(38,W*.09)+Math.max(18,W*.05));
+ g.textAlign='center';g.font='bold '+Math.max(24,W*.07)+'px system-ui';g.fillStyle=S.dead?'#ff5a5a':'#fff';g.fillText(fmt(S.t),W/2,8);g.fillStyle='#fff';g.textAlign='right';
  g.font=Math.max(12,W*.03)+'px system-ui';g.fillText('Vel. x'+(S.sp/14).toFixed(1),W-12,Math.max(38,W*.09));
  if(S.cd>0){g.textAlign='left';g.textBaseline='bottom';g.fillText('💫 Nocaute recarregando: '+Math.ceil(S.cd)+'s',12,H-12);g.textBaseline='top'}
 }
